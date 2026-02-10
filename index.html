@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Image Toggle Light Effect</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Wrapper agar ada margin */
+    .wrapper {
+        width: 90vw;
+        height: 90vh;
+        padding: 20px;
+        background: #111;
+        border-radius: 20px;
+        box-shadow: 0 0 40px rgba(0,255,255,0.25);
+        position: relative;
+    }
+
+    .frame {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 15px;
+    }
+
+    .frame img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: contain; /* PENTING: gambar terlihat semua */
+        opacity: 0;
+        transition: opacity 1.2s ease-in-out;
+        background: #000;
+    }
+
+    .frame img.active {
+        opacity: 1;
+    }
+
+    /* Efek cahaya */
+    .light {
+        position: absolute;
+        inset: -50%;
+        background: radial-gradient(circle,
+            rgba(255,255,255,0.95) 0%,
+            rgba(0,255,255,0.4) 30%,
+            rgba(255,255,255,0) 65%
+        );
+        opacity: 0;
+        pointer-events: none;
+        z-index: 5;
+    }
+
+    .light.animate {
+        animation: flash 1.2s ease-in-out;
+    }
+
+    @keyframes flash {
+        0% {
+            opacity: 0;
+            transform: scale(0.6);
+        }
+        40% {
+            opacity: 1;
+            transform: scale(1);
+        }
+        100% {
+            opacity: 0;
+            transform: scale(1.4);
+        }
+    }
+
+    /* Tombol ON / OFF */
+    .btn {
+        position: absolute;
+        bottom: 25px;
+        right: 25px;
+        padding: 12px 30px;
+        font-size: 16px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        color: #fff;
+        background: linear-gradient(135deg, #00ffcc, #0066ff);
+        box-shadow: 0 0 18px rgba(0,255,255,0.6);
+        transition: all 0.25s ease;
+        z-index: 10;
+    }
+
+    .btn.off {
+        background: linear-gradient(135deg, #ff5f6d, #ff0000);
+        box-shadow: 0 0 18px rgba(255,0,0,0.6);
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <div class="frame">
+        <img src="gambar1.jpg" class="active" id="img1">
+        <img src="gambar2.jpeg" id="img2">
+        <div class="light" id="light"></div>
+    </div>
+
+    <button class="btn" id="toggleBtn" onclick="toggleImage()">ON</button>
+</div>
+
+<script>
+    let isSecond = false;
+
+    function toggleImage() {
+        const img1 = document.getElementById('img1');
+        const img2 = document.getElementById('img2');
+        const light = document.getElementById('light');
+        const btn = document.getElementById('toggleBtn');
+
+        // Reset animasi cahaya
+        light.classList.remove('animate');
+        void light.offsetWidth;
+        light.classList.add('animate');
+
+        setTimeout(() => {
+            if (!isSecond) {
+                img1.classList.remove('active');
+                img2.classList.add('active');
+                btn.textContent = 'OFF';
+                btn.classList.add('off');
+            } else {
+                img2.classList.remove('active');
+                img1.classList.add('active');
+                btn.textContent = 'ON';
+                btn.classList.remove('off');
+            }
+            isSecond = !isSecond;
+        }, 400);
+    }
+</script>
+
+</body>
+</html>
